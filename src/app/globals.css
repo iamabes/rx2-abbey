@@ -1,0 +1,141 @@
+:root {
+  --bg: #0e0f13;
+  --text: #e9e9ee;
+  --muted: #a3a3b0;
+  --pink: #ff4fa3;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+
+.headline {
+  color: var(--pink);
+  font-size: clamp(2.5rem, 8vw, 5.5rem);
+  line-height: 1.05;
+  margin: 0 0 24px;
+}
+
+.intro {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 60ch;
+  margin: 0;
+}
+
+/* ---------- Password page (designed on a 1920x1080 canvas, sized in vw) ---------- */
+.gate {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #000;
+  /* The 1920x1080 design is scaled to fit the window (width AND height) and centered. */
+  --u: min(calc(100vw / 1920), calc(100vh / 1080));
+  --ox: calc((100vw - var(--u) * 1920) / 2);
+  --oy: calc((100vh - var(--u) * 1080) / 2);
+}
+@supports (height: 100dvh) {
+  .gate {
+    --u: min(calc(100vw / 1920), calc(100dvh / 1080));
+    --oy: calc((100dvh - var(--u) * 1080) / 2);
+  }
+}
+.gate-stage {
+  position: absolute;
+  left: var(--ox);
+  top: var(--oy);
+  width: calc(var(--u) * 1920);
+  height: calc(var(--u) * 1080);
+}
+
+.gate-glow {
+  position: absolute;
+  left: calc(var(--ox) * -1);
+  top: 0;
+  height: 100%;
+}
+
+.gate-tiger {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  mix-blend-mode: screen;
+}
+
+.gate-logo {
+  position: absolute;
+  left: calc(var(--u) * 318);
+  top: calc(var(--u) * 340);
+  width: calc(var(--u) * 1097);
+  mix-blend-mode: screen;
+}
+
+.gate-bar {
+  position: absolute;
+  left: calc(var(--u) * 375);
+  top: calc(var(--u) * 722);
+  display: flex;
+  align-items: flex-end;
+  gap: calc(var(--u) * 18);
+}
+
+.gate-bar label {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-style: italic;
+  font-size: calc(var(--u) * 56);
+  line-height: 1;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.gate-bar input {
+  width: calc(var(--u) * 412);
+  height: calc(var(--u) * 62);
+  background: transparent;
+  border: 0;
+  border-bottom: calc(var(--u) * 3) solid #fff;
+  outline: 0;
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+  font-size: calc(var(--u) * 40);
+  letter-spacing: 0.15em;
+  padding: 0 calc(var(--u) * 6);
+}
+
+.gate-error {
+  position: absolute;
+  left: calc(var(--u) * 750);
+  top: calc(var(--u) * 800);
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: calc(var(--u) * 28);
+  color: #ff4fa3;
+}
