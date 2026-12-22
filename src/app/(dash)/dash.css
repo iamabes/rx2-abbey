@@ -9,8 +9,8 @@ html:has(.dash), body:has(.dash) { overflow: hidden; height: 100%; background: #
   position: fixed;
   inset: 0;
   overflow: hidden;
-  background: #161515;
-  color: #fff;
+  background: #000000;
+  color: #ffffff;
   font-family: "Poppins", sans-serif;
   font-style: italic;
   font-weight: 700;
